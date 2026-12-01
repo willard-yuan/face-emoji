@@ -285,3 +285,37 @@ a:hover {
 .social-share a:hover {
     background: #e0e0e0;
 }
+
+/* These pages use light content panels and dark text throughout. Keep their
+   surfaces consistent when the shared partial dark-mode rules are active. */
+body.home-page,
+body.face-hiding-guide {
+    color-scheme: light;
+    background-color: #fff;
+    color: #333;
+}
+
+.home-page .header,
+.face-hiding-guide .header {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-bottom: 0;
+}
+
+.home-page .upload-area {
+    background-color: #fafafa;
+    border-color: #ddd;
+    color: #333;
+}
+
+.home-page .upload-area:hover,
+.home-page .upload-area.dragover {
+    background-color: #f2eeff;
+    border-color: #6c47ff;
+}
+
+.home-page .upload-subtext { color: #666; }
+
+.home-page #upload,
+.face-hiding-guide .article-body h2[id] {
+    scroll-margin-top: 100px;
+}
