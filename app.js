@@ -3,7 +3,7 @@
 // 旧版 app.js（0.2 / 20），0.2556 分的手臂误检框被带进来；当前磁盘代码
 // 本身已是 0.3 / 10。所以这里把参数收敛成唯一常量，并在运行时自曝版本，
 // 以后遇到疑似缓存问题，看 console 或 window.EmojiFaceBuild 就能立刻定性。
-const APP_BUILD = '20261120b';
+const APP_BUILD = '20261201a';
 const FACE_DETECTION_OPTIONS = Object.freeze({
     minConfidence: 0.3,
     maxResults: 10
@@ -804,6 +804,14 @@ function setupMaskControls() {
 
 function syncMaskUI() {
     const kind = activeMaskKind();
+    const uploadInstructions = document.getElementById('upload-instructions');
+    const uploadArea = document.getElementById('uploadArea');
+    const uploadLabel = kind === 'gaussian' ? 'Choose a photo to blur faces'
+        : kind === 'mosaic' ? 'Choose a photo to pixelate faces'
+        : kind === 'solid' ? 'Choose a photo to cover faces with solid blocks'
+        : 'Choose a photo to cover faces with emoji';
+    if (uploadInstructions) uploadInstructions.textContent = uploadLabel;
+    if (uploadArea) uploadArea.setAttribute('aria-label', uploadLabel + '. Click to select a file or drag and drop a JPG, PNG or WebP photo.');
     const chooser = document.getElementById('emojiChooser');
     const panel = document.getElementById('maskControls');
     const output = document.getElementById('maskStrengthValue');
@@ -852,8 +860,15 @@ function setupEmojiSelection() {
         option.addEventListener('keydown', e => handleEmojiKeyNavigation(e, option, options));
     });
 
-    // 显式同步一次，保证 HTML 默认态、全局变量与「Selected」行三者一致。
-    const initial = chooser.querySelector('.emoji-mode.active, .emoji-tile.active') || options[0];
+    // Landing pages select a supported mode once on entry. Unknown values keep
+    // the usual emoji default; subsequent user selections always take priority.
+    const requestedMode = new URLSearchParams(window.location.search).get('mode');
+    const requestedStyle = requestedMode === 'blur' ? 'mask_gaussian'
+        : requestedMode === 'pixelate' ? 'mask_mosaic' : '';
+    const requestedOption = options.find(option =>
+        requestedStyle && option.getAttribute('data-style') === requestedStyle);
+    const initial = requestedOption
+        || chooser.querySelector('.emoji-mode.active, .emoji-tile.active') || options[0];
     if (initial) selectEmojiOption(initial, options, false);
 }
 
