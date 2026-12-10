@@ -2151,6 +2151,26 @@ main {
     color: #fff;
 }
 
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px 24px;
+}
+
+.footer-badges a {
+    display: inline-flex;
+}
+
+.footer-badges img {
+    display: block;
+    inline-size: 148px;
+    block-size: 40px;
+    object-fit: contain;
+}
+
 .footer-bottom {
     background-color: #000;
     padding: 20px 0;
